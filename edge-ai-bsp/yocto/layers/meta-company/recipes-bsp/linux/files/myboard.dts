@@ -1,0 +1,23 @@
+/dts-v1/;
+/ {
+    model = "MyCompany Edge AI Board";
+    compatible = "mycompany,myboard";
+    aliases { serial0 = &uart0; };
+    chosen { stdout-path = "serial0:115200n8"; };
+};
+&i2c2 {
+    status = "okay";
+    camera@36 {
+        compatible = "myvendor,mycam123";
+        reg = <0x36>;
+        reset-gpios = <&gpio3 5 0>;
+        clocks = <&camclk>;
+        port { cam_out: endpoint { remote-endpoint = <&csi_in>; data-lanes = <1 2>; clock-lanes = <0>; }; };
+    };
+};
+&csi {
+    status = "okay";
+    port { csi_in: endpoint { remote-endpoint = <&cam_out>; data-lanes = <1 2>; clock-lanes = <0>; }; };
+};
+&i2s0 { status = "okay"; };
+&ethernet0 { status = "okay"; phy-mode = "rgmii-id"; };

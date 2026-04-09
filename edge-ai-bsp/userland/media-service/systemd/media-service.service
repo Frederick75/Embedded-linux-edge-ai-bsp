@@ -1,0 +1,8 @@
+[Unit]
+Description=Edge AI media probe service
+After=network.target
+[Service]
+ExecStart=/usr/bin/media-service --device /dev/video0 --probe
+Restart=on-failure
+[Install]
+WantedBy=multi-user.target

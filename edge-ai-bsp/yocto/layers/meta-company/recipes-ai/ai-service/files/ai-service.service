@@ -1,0 +1,9 @@
+[Unit]
+Description=Edge AI inference service
+After=media-service.service
+Requires=media-service.service
+[Service]
+ExecStart=/usr/bin/ai-service --device /dev/video0 --width 640 --height 480 --fps 5
+Restart=on-failure
+[Install]
+WantedBy=multi-user.target

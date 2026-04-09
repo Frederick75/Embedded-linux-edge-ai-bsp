@@ -1,0 +1,9 @@
+name: release
+on:
+  workflow_dispatch:
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: tar czf edge-ai-bsp-src.tar.gz .

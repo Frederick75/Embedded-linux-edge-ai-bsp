@@ -1,0 +1,8 @@
+- UART
+- DRAM
+- U-Boot
+- kernel boot
+- Ethernet
+- camera sensor
+- ALSA
+- thermal/watchdog

@@ -1,0 +1,5 @@
+add_executable(media-service src/main.cpp)
+target_link_libraries(media-service PRIVATE edge_common ${GST_LIBRARIES})
+target_include_directories(media-service PRIVATE include ${GST_INCLUDE_DIRS})
+target_compile_options(media-service PRIVATE ${GST_CFLAGS_OTHER})
+install(TARGETS media-service RUNTIME DESTINATION bin)

@@ -1,0 +1,8 @@
+add_executable(ai-service src/main.cpp)
+target_include_directories(ai-service PRIVATE include ${GST_INCLUDE_DIRS})
+target_compile_options(ai-service PRIVATE ${GST_CFLAGS_OTHER})
+target_link_libraries(ai-service PRIVATE edge_common ${GST_LIBRARIES})
+if(EDGE_ENABLE_TFLITE)
+  target_compile_definitions(ai-service PRIVATE EDGE_ENABLE_TFLITE=1)
+endif()
+install(TARGETS ai-service RUNTIME DESTINATION bin)

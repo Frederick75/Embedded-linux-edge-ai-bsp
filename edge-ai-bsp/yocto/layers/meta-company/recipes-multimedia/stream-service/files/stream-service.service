@@ -1,0 +1,9 @@
+[Unit]
+Description=Edge AI RTSP stream service
+After=network.target media-service.service
+Requires=media-service.service
+[Service]
+ExecStart=/usr/bin/stream-service --device /dev/video0 --mount /live --port 8554
+Restart=on-failure
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,5 @@
+add_executable(stream-service src/main.cpp)
+target_include_directories(stream-service PRIVATE include ${GST_INCLUDE_DIRS} ${GST_RTSP_INCLUDE_DIRS})
+target_compile_options(stream-service PRIVATE ${GST_CFLAGS_OTHER} ${GST_RTSP_CFLAGS_OTHER})
+target_link_libraries(stream-service PRIVATE edge_common ${GST_LIBRARIES} ${GST_RTSP_LIBRARIES})
+install(TARGETS stream-service RUNTIME DESTINATION bin)
